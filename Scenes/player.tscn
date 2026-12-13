@@ -124,3 +124,9 @@ shape = SubResource("RectangleShape2D_6t5aa")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=832086602]
 libraries/ = SubResource("AnimationLibrary_x3wgy")
+
+[node name="Timer" type="Timer" parent="." unique_id=893918212]
+wait_time = 0.6
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

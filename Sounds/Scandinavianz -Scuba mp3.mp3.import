@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cmt0y2oeygpmj"
+path="res://.godot/imported/Scandinavianz -Scuba mp3.mp3-dc140575b340508267b806ea9296e0b6.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Scandinavianz -Scuba mp3.mp3"
+dest_files=["res://.godot/imported/Scandinavianz -Scuba mp3.mp3-dc140575b340508267b806ea9296e0b6.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

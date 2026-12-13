@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dl00iugti3c58"
+path="res://.godot/imported/Boom Cloud.wav-2b2d27f89dfd73a218b76d1afd783172.sample"
+
+[deps]
+
+source_file="res://Sounds/Boom Cloud.wav"
+dest_files=["res://.godot/imported/Boom Cloud.wav-2b2d27f89dfd73a218b76d1afd783172.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
