@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://bv1amkqfvm2sd"]
+
+[ext_resource type="Script" uid="uid://dr815j7wtalp7" path="res://Scripts/PlayerController.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://bnu05tn6xpys5" path="res://Sprites/Hook (3).png" id="2_vgqql"]
+[ext_resource type="Texture2D" uid="uid://o42d5yovgan1" path="res://Sprites/Hook (2).png" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://d06pt6pplxl6p" path="res://Sprites/Hook (1).png" id="4_vgqql"]
+[ext_resource type="Shape2D" uid="uid://cpojqqwvnd6dm" path="res://Sprites/new_rectangle_shape_2d.tres" id="5_fkybt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
+atlas = ExtResource("2_vgqql")
+region = Rect2(0, 0, 256, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
+atlas = ExtResource("2_vgqql")
+region = Rect2(256, 0, 256, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
+atlas = ExtResource("4_vgqql")
+region = Rect2(0, 0, 256, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cvnsp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3wgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3smsa")
+}],
+"loop": 1,
+"name": &"chest",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkybt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6t5aa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t5aa"]
+size = Vector2(32, 34)
+
+[sub_resource type="Animation" id="Animation_vgqql"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Normal:shape")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("RectangleShape2D_6t5aa")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Normal:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fkybt"]
+resource_name = "chest"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Normal:shape")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("RectangleShape2D_6t5aa"), ExtResource("5_fkybt")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Normal:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-2, 0), Vector2(4.5, 55.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x3wgy"]
+_data = {
+&"RESET": SubResource("Animation_vgqql"),
+&"chest": SubResource("Animation_fkybt")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=296420434]
+motion_mode = 1
+script = ExtResource("1_cvnsp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1621957101]
+position = Vector2(0, -207.99998)
+scale = Vector2(0.99, 1)
+sprite_frames = SubResource("SpriteFrames_cvnsp")
+animation = &"chest"
+autoplay = "default"
+frame_progress = 0.5901815
+
+[node name="Normal" type="CollisionShape2D" parent="." unique_id=153996334]
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_6t5aa")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=832086602]
+libraries/ = SubResource("AnimationLibrary_x3wgy")
